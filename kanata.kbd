@@ -52,6 +52,7 @@
 
 (deflayermap (capslock)
   esc caps
+  del nlck
   grv M-A-i 
   1 F1
   2 F2
@@ -282,14 +283,20 @@
   ;; Holding Caps with Tab keeps Capslock mappings and adds Hyper modifiers.
   caps (multi ctl alt sft met (layer-while-held capslock))
 
+  ;; tap-hold-release $TAP $LONG_HOLD M-A-C-S-a lmet
+  a (tap-hold-press $TAP $LONG_HOLD M-A-C-S-a lmet)
+  s (tap-hold-press $TAP $LONG_HOLD M-A-C-S-s lalt)
+  d (tap-hold-press $TAP $LONG_HOLD M-A-C-S-d lctl)
+  f (tap-hold-press $TAP $LONG_HOLD M-A-C-S-f lsft)
+
   $up-key (multi (on-press press-vkey up-held) (on-press release-vkey arrow-down) (on-press press-vkey arrow-up) (on-release tap-vkey up-arrow-rel))
   $left-key (multi (on-press press-vkey left-held) (on-press release-vkey arrow-right) (on-press press-vkey arrow-left) (on-release tap-vkey left-arrow-rel))
   $down-key (multi (on-press press-vkey down-held) (on-press release-vkey arrow-up) (on-press press-vkey arrow-down) (on-release tap-vkey down-arrow-rel))
   $right-key (multi (on-press press-vkey right-held) (on-press release-vkey arrow-left) (on-press press-vkey arrow-right) (on-release tap-vkey right-arrow-rel))
 
-  a (t! hyperk a) b (t! hyperk b) c (t! hyperk c) d (t! hyperk d) e (t! hyperk e) f (t! hyperk f) g (t! hyperk g)
+  b (t! hyperk b) c (t! hyperk c) e (t! hyperk e) g (t! hyperk g)
   h (t! hyperk h) m (t! hyperk m) n (t! hyperk n) o (t! hyperk o) p (t! hyperk p)
-  q (t! hyperk q) r (t! hyperk r) s (t! hyperk s) t (t! hyperk t)
+  q (t! hyperk q) r (t! hyperk r) t (t! hyperk t)
   u (t! hyperk u) v (t! hyperk v) w (t! hyperk w) x (t! hyperk x) y (t! hyperk y) z (t! hyperk z)
 
   1 (t! hyperk 1) 2 (t! hyperk 2) 3 (t! hyperk 3) 4 (t! hyperk 4) 5 (t! hyperk 5)
